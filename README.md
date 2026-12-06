@@ -1,2 +1,11 @@
-# aurelle-matchmaking-website-ICT
-A modern matchmaking website developed by Dania Naseer, Abdul Wasay, and Rakia Ashfaq as a university project. Aurelle helps users explore compatible matches and build meaningful connections.  **Team Members:**  - 26F-0607 – Dania Naseer - 26F-0620 – Abdul Wasay - 26F-0589 – Rakia Ashfaq
+# Aurelle Matchmaking Website
+
+A elegant emerald-and-ivory multi-page static website (HTML & CSS). Users create a profile with their details and a picture, then call 0325-8892188 for more profiles or to contact each other.
+
+## Pages
+Home (logo + menu), About Us, Create Profile, Our Services, Contact Us
+
+## Group Members
+- Dania Naseer (26F-0607)
+- Rakia Ashfaq (26F-0589)
+- Abdul Wasay (26F-0630)

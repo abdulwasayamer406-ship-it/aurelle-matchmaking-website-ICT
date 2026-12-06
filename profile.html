@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Create Profile | Aurelle
+        </title>
+        <link rel="stylesheet" href="css/style.css">
+       
+          
+    </head>
+<body class="">
+    <header>
+        <nav>
+            <ul>
+                <li class="dd">
+                    <a href="#" tabindex="0">&#9776;
+                         Menu
+                        </a>
+                        <ul class="menu">
+                            <li>
+                                <a href="index.html">
+                                    Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="about.html">
+                                    About Us
+                                </a>
+                            </li>
+                            <li>
+                                <a href="profile.html">
+                                    Create Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a href="services.html">
+                                    Our Services
+                                </a>
+                            </li>
+                            <li>
+                                <a href="contact.html">
+                                    Contact Us
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+<main>
+<section class="card" id="formcard">
+    <h2>
+        Create a Profile
+    </h2>
+    <p>
+        Fill in the details below and attach a clear picture. When you are done, contact us on 
+        <strong>
+            0325-8892188
+        </strong> 
+        to get more profiles or to contact another member.
+    </p>
+<form id="pf" action="#" method="post" enctype="multipart/form-data">
+<label for="n">
+    Full Name
+</label>
+<input id="n" name="name" required>
+<label for="a">
+    Age
+</label><input id="a" name="age" type="number" min="18" max="80" required>
+<label for="g">
+    Gender
+</label>
+<select id="g" name="gender">
+    <option>
+        Female
+    </option>
+    <option>
+        Male
+    </option>
+</select>
+<label for="c">
+    City
+</label>
+<input id="c" name="city">
+<label for="ed">
+    Education
+</label>
+<input id="ed" name="education">
+<label for="j">
+    Profession
+</label>
+<input id="j" name="profession">
+<label for="p">
+    Your Picture
+</label>
+<input id="p" name="photo" type="file" accept="image/*" required>
+<label for="ab">
+    About Yourself
+</label>
+<textarea id="ab" name="about" rows="4">
+
+</textarea>
+<label for="pr">
+    Partner Preferences
+</label>
+<textarea id="pr" name="preferences" rows="4">
+
+</textarea>
+<label for="ph">
+    Phone Number
+</label>
+<input id="ph" name="phone" type="tel">
+<button class="btn" type="submit">
+    Save Profile
+</button> 
+<button class="btn" id="cancel" type="button" hidden>
+    Cancel
+</button>
+</form>
+</section>
+<section id="listsec" hidden>
+    <div class="listhead">
+        <h2 id="count">
+
+        </h2>
+        <button class="btn" id="add" type="button">+ Create Another Profile
+
+        </button>
+    </div>
+<div class="pgrid" id="pgrid">
+
+</div>
+<p class="note">
+    Profiles ready! Please call us on 
+    <strong>
+        0325-8892188
+    </strong> 
+    for more profiles or to contact another member. Profiles are saved in this browser.
+</p>
+</section>
+</main>
+<footer>
+    <p>
+        &copy;
+         2026 Aurelle Matchmaking &middot;
+          Call: 0325-8892188 &middot;
+           Dania Naseer (26F-0607) &middot; 
+           Rakia Ashfaq (26F-0589) &middot; 
+           Abdul Wasay (26F-0620)
+           </p>
+           </footer>
+           <script>
+var KEY="aurelleProfiles",f=document.getElementById("pf"),fc=document.getElementById("formcard"),ls=document.getElementById("listsec"),grid=document.getElementById("pgrid"),editId=null;
+var fields=[["Age","age"],["Gender","gender"],["City","city"],["Education","education"],["Profession","profession"],["About Yourself","about"],["Partner Preferences","preferences"],["Phone","phone"]];
+function load()
+{
+    try
+    {
+        var a=JSON.parse(localStorage.getItem(KEY));
+        if(a)return a;
+        var o=JSON.parse(localStorage.getItem("aurelleProfile"));
+        return o?[Object.assign({id:1},o)]:[];
+    }catch(e)
+    {
+        return [];
+
+    }
+}
+function persist(a)
+{
+    try
+    {
+        localStorage.setItem(KEY,JSON.stringify(a));
+    }
+    catch(e)
+    {
+        alert("Could not save: browser storage is full.");
+    }
+}
+function mk(t,c,x)
+{
+    var e=document.createElement(t);
+    if(c)e.className=c;
+    if(x!==undefined)e.textContent=x;
+    return e;
+}
+function render(){var a=load();
+    grid.innerHTML="";
+a.forEach(function(d){var c=mk("div","card pc"),im=mk("img","pimg");
+im.src=d.photo;
+im.alt="Profile picture";
+c.appendChild(im);
+c.appendChild(mk("h3","pname",d.name));
+var dl=mk("dl","plist");
+fields.forEach(function(x){if(d[x[1]])
+    {
+        dl.appendChild(mk("dt","",x[0]));
+        dl.appendChild(mk("dd","",d[x[1]]));
+    }
+});
+c.appendChild(dl);
+var b=mk("div","actions"),e=mk("button","btn","Edit"),x=mk("button","btn","Delete");
+e.type=x.type="button";
+e.onclick=function()
+{
+    startForm(d);
+};
+x.onclick=function()
+{
+    if(x.dataset.s){persist(load().filter(function(p)
+        {
+            return p.id!==d.id;
+        }));
+        render();
+    }
+    else
+    {
+        x.dataset.s=1;x.textContent="Click again to confirm";
+    }
+};
+b.appendChild(e);
+b.appendChild(x);
+c.appendChild(b);
+grid.appendChild(c);
+}
+);
+document.getElementById("count").textContent="Saved Profiles ("+a.length+")";
+fc.hidden=a.length>0;
+ls.hidden=a.length===0;
+}
+function startForm(d){f.reset();editId=d?d.id:null;
+if(d){f.elements["name"].value=d.name;fields.forEach(function(x){f.elements[x[1]].value=d[x[1]]||"";
+
+});
+}
+f.photo.required=!d;
+document.getElementById("cancel").hidden=load().length===0;
+fc.hidden=false
+;ls.hidden=true
+;window.scrollTo(0,0);
+}
+function shrink(file,cb)
+{
+    var rd=new FileReader();
+    rd.onload=function()
+    {
+        var im=new Image();
+        im.onload=function()
+        {
+            var s=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement("canvas");
+            c.width=im.width*s;
+            c.height=im.height*s;
+            c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+            cb(c.toDataURL("image/jpeg",0.8));
+        };
+        im.src=rd.result;
+    };
+    rd.readAsDataURL(file);
+}
+function save(d)
+{
+    var a=load(),i=a.findIndex(function(p){return p.id===d.id;
+
+    });
+    if(i>=0)a[i]=d;
+    else a.push(d);
+    persist(a);
+    editId=null;
+    render();
+    window.scrollTo(0,0);
+}
+f.addEventListener("submit",function(e)
+{
+    e.preventDefault();
+var old=load().find(function(p)
+{
+    return p.id===editId;
+}
+),d={id:editId||Date.now(),name:f.elements["name"].value
+
+};
+fields.forEach(function(x)
+{
+    d[x[1]]=f.elements[x[1]].value;
+}
+);
+if(f.photo.files[0])
+{
+    shrink(f.photo.files[0],function(img)
+    {
+        d.photo=img;save(d);
+    });
+}
+else if(old)
+{
+    d.photo=old.photo;save(d);
+}
+});
+document.getElementById("add").onclick=function()
+{
+    startForm(null);
+};
+document.getElementById("cancel").onclick=render;
+f.photo.required=true;
+render();
+</script>
+</body>
+</html>
